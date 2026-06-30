@@ -18,7 +18,7 @@ class MedicoService
         return $this->medicoRepository->all();
     }
 
-    public function criarMedico(array $dados)
+    public function criar(array $dados)
     {
         return $this->medicoRepository->create($dados);
     }
