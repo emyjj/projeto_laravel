@@ -59,7 +59,7 @@
             <table class="w-full text-left border-collapse border border-gray-300">
                 <thead>
                     <tr class="bg-gray-200 text-gray-700 text-sm font-semibold border-b border-gray-300">
-                        <th class="p-3 border border-gray-300">Data / Hora (Início - Fim)</th>
+                        <th class="p-3 border border-gray-300">Data / Hora</th>
                         <th class="p-3 border border-gray-300">Médico</th>
                         <th class="p-3 border border-gray-300">Paciente</th>
                         <th class="p-3 border border-gray-300 text-center">Status</th>
@@ -70,16 +70,15 @@
                     @forelse($consultas as $consulta)
                         <tr class="hover:bg-gray-50">
                             <td class="p-3 border border-gray-300 font-mono">
-                                {{ date('d/m/Y H:i', strtotime($consulta->data_hora)) }}h - 
-                                {{ date('H:i', strtotime($consulta->data_hora . ' +30 minutes')) }}h
+                                {{ date('d/m/Y  H:i', strtotime($consulta->data_hora)) }}h
                             </td>
                             <td class="p-3 border border-gray-300 font-medium text-gray-800">Dr(a). {{ $consulta->medico->nome }}</td>
                             <td class="p-3 border border-gray-300">{{ $consulta->paciente->nome }}</td>
                             
                             <td class="p-3 border border-gray-300 text-center">
-                                @if(strtolower($consulta->status) === 'agendada')
+                                @if(strtoupper($consulta->status) === 'AGENDADA')
                                     <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-bold uppercase">Agendada</span>
-                                @elseif(strtolower($consulta->status) === 'encerrada' || strtolower($consulta->status) === 'realizada')
+                                @elseif(strtoupper($consulta->status) === 'ENCERRADA' || strtoupper($consulta->status) === 'REALIZADA')
                                     <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full font-bold uppercase">Encerrada</span>
                                 @else
                                     <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-bold uppercase">Cancelada</span>
@@ -87,7 +86,7 @@
                             </td>
 
                             <td class="p-3 border border-gray-300 text-center">
-                                @if(strtolower($consulta->status) === 'agendada')
+                                @if(strtoupper($consulta->status) === 'AGENDADA')
                                     <div style="display: flex; gap: 8px; justify-content: center; align-items: center;">
                                         
                                         <form action="{{ route('consultas.updateStatus', $consulta->id) }}" method="POST" style="margin: 0;">

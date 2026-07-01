@@ -15,17 +15,9 @@ class MedicoController extends Controller
         $this->medicoService = $medicoService;
     }
 
-    public function index(Request $request)
-    {
-        $request->user()->can('gerenciar', Medico::class) ?: abort(403);
-
-        $medicos = $this->medicoService->listarTodos();
-        return view('medicos.index', compact('medicos'));
-    }
-
     public function store(Request $request)
     {
-        $request->user()->can('gerenciar', Medico::class) ?: abort(403);
+        $request->user()->can('create', Medico::class) ?: abort(403);
 
         $dadosValidados = $request->validate([
             'nome' => 'required|string|max:255',
@@ -36,5 +28,13 @@ class MedicoController extends Controller
         $this->medicoService->criar($dadosValidados);
 
         return redirect()->route('medicos.index')->with('success', 'Médico cadastrado com sucesso!');
+    }
+
+      public function index(Request $request)
+    {
+        $request->user()->can('viewAny', Medico::class) ?: abort(403);
+
+        $medicos = $this->medicoService->listarTodos();
+        return view('medicos.index', compact('medicos'));
     }
 }

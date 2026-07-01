@@ -36,13 +36,15 @@ class ConsultaService
             throw ValidationException::withMessages(['data_hora' => 'Este médico já possui uma consulta agendada para este horário.']);
         }
 
+        $dados['status'] = 'AGENDADA';
         return $this->consultaRepository->create($dados);
     }
 
     public function alterarStatus($id, $status)
     {
+        $status = strtoupper($status);
       
-        $statusPermitidos = ['agendada', 'realizada', 'cancelada'];
+        $statusPermitidos = ['AGENDADA', 'REALIZADA', 'CANCELADA', 'ENCERRADA'];
         
         if (!in_array($status, $statusPermitidos)) {
             throw new \InvalidArgumentException('Status de consulta inválido.');

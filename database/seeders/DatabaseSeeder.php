@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             MedicoSeeder::class,
             PacienteSeeder::class,
-            ConsultaSeeder::class,
+            AgendamentoSeeder::class,
         ]);
     }
 }

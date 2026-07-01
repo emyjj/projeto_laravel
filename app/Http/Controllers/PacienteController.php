@@ -15,17 +15,9 @@ class PacienteController extends Controller
         $this->pacienteService = $pacienteService;
     }
 
-    public function index(Request $request)
-    {
-        $request->user()->can('gerenciar', Paciente::class) ?: abort(403);
-
-        $pacientes = $this->pacienteService->listarTodos();
-        return view('pacientes.index', compact('pacientes'));
-    }
-
     public function store(Request $request)
     {
-        $request->user()->can('gerenciar', Paciente::class) ?: abort(403);
+        $request->user()->can('create', Paciente::class) ?: abort(403);
 
         $dadosValidados = $request->validate([
             'nome' => 'required|string|max:255',
@@ -36,5 +28,13 @@ class PacienteController extends Controller
         $this->pacienteService->criar($dadosValidados);
 
         return redirect()->route('pacientes.index')->with('success', 'Paciente cadastrado com sucesso!');
+    }
+
+     public function index(Request $request)
+    {
+        $request->user()->can('viewAny', Paciente::class) ?: abort(403);
+
+        $pacientes = $this->pacienteService->listarTodos();
+        return view('pacientes.index', compact('pacientes'));
     }
 }

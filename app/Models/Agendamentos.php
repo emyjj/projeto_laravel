@@ -4,15 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class Agendamentos extends Model
+class Agendamentos extends Model implements Auditable
 {
+
+    use \OwenIt\Auditing\Auditable;
+    
     protected $fillable = [
         'medico_id',
         'paciente_id',
         'data_hora',
         'status',
-        'observacoes',
     ];
 
     public function medico(): BelongsTo
